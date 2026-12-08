@@ -183,7 +183,7 @@ a:focus-visible {
 .hero {
 	position: relative;
 	display: grid;
-	place-items: end center;
+	place-items: start center; /* title at the top of the image (Jess, 8 Dec 2026) */
 	min-height: calc(100svh - 62px);
 	padding: clamp(50px, 7vw, 88px) clamp(20px, 5vw, 72px) clamp(32px, 4vw, 56px);
 	overflow: hidden;
@@ -200,7 +200,10 @@ a:focus-visible {
 	position: absolute;
 	inset: 0;
 	z-index: 0;
-	background: none; /* dark shading removed 5 Dec 2026 for the icon-style hero image */
+	/* Subtle dark shading behind the title, put back 8 Dec 2026 and moved up with the title */
+	background:
+		radial-gradient(ellipse 62% 40% at 50% 14%, rgba(8, 18, 28, 0.52), rgba(8, 18, 28, 0.2) 58%, transparent 78%),
+		linear-gradient(180deg, rgba(8, 18, 28, 0.3), transparent 24%);
 	pointer-events: none;
 }
 
@@ -228,13 +231,15 @@ a:focus-visible {
 
 h1,
 h2,
-h3 {
+h3,
+.hero-title {
 	font-family: "Almendra", Georgia, serif;
 	line-height: 1.05;
 	color: var(--berry-dark);
 }
 
-h1 {
+h1,
+.hero-title {
 	max-width: 980px;
 	margin: 0 auto;
 	font-size: clamp(2.8rem, 6.4vw, 5.6rem);
@@ -822,7 +827,8 @@ h3 {
 		padding-bottom: 24px;
 	}
 
-	h1 {
+	h1,
+	.hero-title {
 		font-size: clamp(2.1rem, 10.2vw, 2.8rem);
 	}
 
@@ -867,7 +873,8 @@ h3 {
 	}
 }
 
-.hero-copy h1 {
+.hero-copy h1,
+.hero-copy .hero-title {
 	color: #fffaf0;
 	text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), 0 10px 42px rgba(0, 0, 0, 0.45);
 }
@@ -883,4 +890,31 @@ h3 {
 .hero-copy .game-title {
 	display: block;
 	color: #ffe07a;
+}
+
+/* Hero options 2 to 5 - added 8 Dec 2026 to compare and gather feedback */
+.hero-garden { background-image: url("images/hero-garden.webp?v=1"); }
+.hero-road { background-image: url("images/hero-road.webp?v=1"); }
+.hero-cloudreach { background-image: url("images/hero-cloudreach.webp?v=1"); }
+.hero-flying { background-image: url("images/hero-flying.webp?v=1"); }
+
+.hero-option {
+	border-top: 6px solid #fffaf0;
+}
+
+.hero-title {
+	font-weight: 700; /* same weight as the h1 title */
+}
+
+.hero-option-label {
+	position: absolute;
+	z-index: 3;
+	left: 14px;
+	bottom: 12px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-weight: 800;
+	font-size: 0.95rem;
+	color: #fffaf0;
+	background: rgba(8, 18, 28, 0.62);
 }
