@@ -976,7 +976,8 @@ h3 {
 /* AI-free zone sign above the clips and screenshots (Jess, 9 Dec 2026) */
 .ai-free {
 	width: min(100% - 28px, 1180px);
-	margin: clamp(28px, 5vw, 56px) auto 0;
+	/* the wishlist section above ends with clamp(76px, 10vw, 128px) of padding: pull the sign up so the gap is about 32px (Jess, 9 Dec 2026) */
+	margin: calc(32px - clamp(76px, 10vw, 128px)) auto 0;
 	text-align: center;
 }
 
