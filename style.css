@@ -952,3 +952,22 @@ h3 {
 	background: rgba(255, 253, 242, 0.86);
 	box-shadow: var(--soft-shadow);
 }
+
+/* Scenes grid now holds two cards side by side (large flying image removed 9 Dec 2026) */
+.cinematic-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cinematic-grid .cinematic-card {
+	min-height: clamp(260px, 28vw, 380px);
+}
+
+@media (max-width: 660px) {
+	.cinematic-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.cinematic-grid .cinematic-card {
+		min-height: 250px;
+	}
+}
