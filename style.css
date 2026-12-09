@@ -971,3 +971,32 @@ h3 {
 		min-height: 250px;
 	}
 }
+
+
+/* AI-free zone sign above the clips and screenshots (Jess, 9 Dec 2026) */
+.ai-free {
+	width: min(100% - 28px, 1180px);
+	margin: clamp(28px, 5vw, 56px) auto 0;
+	text-align: center;
+}
+
+.ai-free img {
+	display: block;
+	width: min(100%, 380px);
+	height: auto;
+	margin: 0 auto;
+	border: 8px solid rgba(255, 253, 242, 0.92);
+	border-radius: var(--radius-small);
+	box-shadow: var(--soft-shadow);
+}
+
+.ai-free p {
+	max-width: 34rem;
+	margin: 14px auto 0;
+	padding: 8px 16px;
+	border-radius: 999px;
+	font-weight: 800;
+	color: var(--berry-dark);
+	background: rgba(255, 253, 242, 0.9);
+	display: inline-block;
+}
