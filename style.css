@@ -1014,3 +1014,16 @@ h3 {
 	background: rgba(255, 253, 242, 0.86);
 	box-shadow: var(--soft-shadow);
 }
+
+/* Phones: show only the heading on each screenshot and clip, not the line under it (Jess, 9 Dec 2026) */
+@media (max-width: 660px) {
+	.gallery-card figcaption span,
+	.cinematic-card figcaption span {
+		display: none;
+	}
+
+	.gallery-card figcaption,
+	.cinematic-card figcaption {
+		padding: 30px 16px 14px;
+	}
+}
