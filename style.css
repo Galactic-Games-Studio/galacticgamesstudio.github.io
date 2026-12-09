@@ -1001,3 +1001,16 @@ h3 {
 	background: rgba(255, 253, 242, 0.9);
 	display: inline-block;
 }
+
+/* Four of the clips are now looping, muted, auto-playing videos instead of GIFs (Jess, 9 Dec 2026): same card look as the images */
+.feature-grid .gallery-card video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 8px solid rgba(255, 253, 242, 0.92);
+	border-radius: var(--radius-small);
+	object-fit: cover;
+	background: rgba(255, 253, 242, 0.86);
+	box-shadow: var(--soft-shadow);
+}
