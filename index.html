@@ -138,7 +138,8 @@
 					</figcaption>
 				</figure>
 				<figure class="cinematic-card">
-					<img src="images/still-river-willows.jpg" alt="A calm river winding past weeping willow trees, mossy rocks and wildflowers under a blue sky" loading="lazy">
+					<video id="brook-clip" src="videos/clip_river_willows.mp4" poster="images/poster-river-willows.jpg" autoplay loop muted playsinline preload="auto" aria-label="The Wizard Girl standing on a grassy bank beside a river that flows past weeping willow trees, mossy rocks and wildflowers"></video>
+					<button type="button" class="sound-toggle" id="brook-sound" aria-pressed="false" aria-label="Turn the sound of the brook on">&#128263; Sound off</button>
 					<figcaption>
 						<strong>Babbling Brook</strong>
 						<span>Listening is so soothing</span>
@@ -269,5 +270,20 @@
 		</div>
 	</footer>
 
+	<script>
+		/* Babbling Brook clip: browsers only auto-play muted video, so this button turns its sound on and off (Jess, 10 Dec 2026) */
+		(function () {
+			var clip = document.getElementById("brook-clip");
+			var button = document.getElementById("brook-sound");
+			if (!clip || !button) { return; }
+			button.addEventListener("click", function () {
+				clip.muted = !clip.muted;
+				if (!clip.muted) { clip.play(); }
+				button.innerHTML = clip.muted ? "&#128263; Sound off" : "&#128266; Sound on";
+				button.setAttribute("aria-pressed", clip.muted ? "false" : "true");
+				button.setAttribute("aria-label", clip.muted ? "Turn the sound of the brook on" : "Turn the sound of the brook off");
+			});
+		})();
+	</script>
 </body>
 </html>
