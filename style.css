@@ -317,22 +317,7 @@ h3 {
 	box-shadow: var(--card-shadow);
 }
 
-/* Gentle lift on hover for the cosy cards */
-
-.feature-card,
-.cinematic-card {
-	transition: transform 260ms ease, box-shadow 260ms ease;
-}
-
-.cinematic-card:hover {
-	transform: translateY(-4px);
-	box-shadow: var(--shadow);
-}
-
-.feature-card:hover {
-	transform: translateY(-4px);
-	box-shadow: var(--card-shadow-hover);
-}
+/* The frames round the stills and clips no longer lift on hover: they all stay still, to be consistent (Jess, 11 Dec 2026) */
 
 .about,
 .feature-band,
@@ -1097,4 +1082,39 @@ h3 {
 		top: 16px;
 		right: 16px;
 	}
+}
+
+/* The "Waist deep" screenshot is now a looping, silent clip (Jess, 11 Dec 2026): same frame as the screenshots around it */
+.gallery-grid .gallery-card video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 8px solid rgba(255, 253, 242, 0.92);
+	border-radius: var(--radius-small);
+	object-fit: cover;
+	background: rgba(255, 253, 242, 0.86);
+	box-shadow: var(--soft-shadow);
+}
+
+/* Captions on the stills and clips: no dark shading over the picture; each letter has a black outline instead, so it stays legible over any scene (Jess, 11 Dec 2026) */
+.gallery-card figcaption,
+.cinematic-card figcaption {
+	background: none;
+	text-shadow:
+		-1px -1px 0 #000, 0 -1px 0 #000, 1px -1px 0 #000,
+		-1px 0 0 #000, 1px 0 0 #000,
+		-1px 1px 0 #000, 0 1px 0 #000, 1px 1px 0 #000,
+		0 0 3px rgba(0, 0, 0, 0.95),
+		0 0 7px rgba(0, 0, 0, 0.75);
+}
+
+.gallery-card figcaption strong,
+.cinematic-card figcaption strong {
+	text-shadow:
+		-2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000,
+		-2px 0 0 #000, 2px 0 0 #000,
+		-2px 2px 0 #000, 0 2px 0 #000, 2px 2px 0 #000,
+		-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000,
+		0 0 6px rgba(0, 0, 0, 0.8);
 }
