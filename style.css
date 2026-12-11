@@ -1085,3 +1085,16 @@ h3 {
 		aspect-ratio: 16 / 9;
 	}
 }
+
+/* Babbling brook moved up into the clips grid in place of the enchanted forest clip (Jess, 11 Dec 2026): keep its sound button inside the clip's white border */
+.feature-grid .gallery-card .sound-toggle {
+	top: 20px;
+	right: 20px;
+}
+
+@media (max-width: 660px) {
+	.feature-grid .gallery-card .sound-toggle {
+		top: 16px;
+		right: 16px;
+	}
+}
