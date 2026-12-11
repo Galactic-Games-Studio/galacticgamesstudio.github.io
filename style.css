@@ -1072,3 +1072,16 @@ h3 {
 		padding: 6px 12px;
 	}
 }
+
+/* The river and willows clip runs the full width under the other two scene cards, with no sound and no sound button (Jess, 11 Dec 2026) */
+.cinematic-grid .cinematic-card.cinematic-clip-wide {
+	grid-column: 1 / -1;
+	min-height: 0;
+	aspect-ratio: 2 / 1;
+}
+
+@media (max-width: 660px) {
+	.cinematic-grid .cinematic-card.cinematic-clip-wide {
+		aspect-ratio: 16 / 9;
+	}
+}
