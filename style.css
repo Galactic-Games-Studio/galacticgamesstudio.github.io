@@ -971,9 +971,8 @@ h3 {
 	width: min(100%, 380px);
 	height: auto;
 	margin: 0 auto;
-	border: 8px solid rgba(255, 253, 242, 0.92);
-	border-radius: var(--radius-small);
-	box-shadow: var(--soft-shadow);
+	/* the floral "AI-free" emblem has a see-through background, so it has no frame: a soft shadow follows its own outline (Jess, 11 Dec 2026) */
+	filter: drop-shadow(0 6px 10px rgba(28, 18, 6, 0.35));
 }
 
 .ai-free p {
